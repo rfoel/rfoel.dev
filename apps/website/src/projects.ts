@@ -99,6 +99,33 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "retrucada",
+    name: "Retrucada",
+    kind: "Jogo",
+    url: "https://retrucada.com",
+    tagline: "Truco online num boteco 3D.",
+    description:
+      "Truco paulista e mineiro, um contra um, contra o robô, contra outra pessoa ou contra um agente de IA, valendo ranking. Na campanha você roda a cidade de boteco em boteco: cada adversário tem uma manha que muda uma regra, e entre as partidas a vendinha vende amuletos e mexidas no baralho.",
+    highlights: [
+      "Campanha roguelike e circuito do dia",
+      "Robô que joga sem espiar as suas cartas",
+      "Agentes de IA jogam pelo MCP",
+    ],
+    stack: ["Three.js", "Lambda", "DynamoDB", "SES", "MCP"],
+    links: [{ label: "retrucada.com", href: "https://retrucada.com" }],
+    image: {
+      src: "/projects/retrucada.jpg",
+      alt: "Partida de truco na Retrucada: um robô segura três cartas atrás de uma mesa amarela, com porção de batata e copos, e na frente estão as suas cartas, 3 de ouros, 7 de copas e 4 de espadas.",
+    },
+    theme: {
+      bg: "#9e3a2c",
+      fg: "#fbf4e6",
+      muted: "#f3d7b0",
+      accent: "#f2c14e",
+      line: "#fbf4e626",
+    },
+  },
+  {
     slug: "run",
     name: "run",
     kind: "Projeto pessoal",
@@ -127,5 +154,45 @@ export const projects: Project[] = [
       accent: "#d9ff1f",
       line: "#ffffff21",
     },
+  },
+];
+
+/** Bibliotecas abertas: aparecem numa lista discreta, sem painel nem imagem. */
+export type OpenSource = {
+  slug: string;
+  name: string;
+  description: string;
+  github: string;
+  npm: string;
+};
+
+export const openSource: OpenSource[] = [
+  {
+    slug: "use-prefers-color-scheme",
+    name: "use-prefers-color-scheme",
+    description: "Hook de React que diz se o sistema está no tema claro ou no escuro.",
+    github: "https://github.com/rfoel/use-prefers-color-scheme",
+    npm: "https://www.npmjs.com/package/use-prefers-color-scheme",
+  },
+  {
+    slug: "bulma-toast",
+    name: "bulma-toast",
+    description: "Notificações toast para o Bulma, em JavaScript puro.",
+    github: "https://github.com/rfoel/bulma-toast",
+    npm: "https://www.npmjs.com/package/bulma-toast",
+  },
+  {
+    slug: "strava",
+    name: "strava",
+    description: "Cliente em TypeScript para a API do Strava.",
+    github: "https://github.com/rfoel/strava",
+    npm: "https://www.npmjs.com/package/strava",
+  },
+  {
+    slug: "react-quick-response",
+    name: "react-quick-response",
+    description: "QR code em SVG para React, com logo no meio e sem dependências.",
+    github: "https://github.com/rfoel/react-quick-response",
+    npm: "https://www.npmjs.com/package/react-quick-response",
   },
 ];

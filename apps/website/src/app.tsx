@@ -4,7 +4,7 @@ import { POSTS } from "./blog/posts.ts";
 import { Contact } from "./contact.tsx";
 import { Monogram } from "./monogram.tsx";
 import { track } from "./pegada.ts";
-import { type Project, projects } from "./projects.ts";
+import { openSource, type Project, projects } from "./projects.ts";
 import { Rotator } from "./rotator.tsx";
 
 // Para o evento projeto_aberto: para onde o link leva
@@ -74,9 +74,6 @@ export function App() {
         <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
           Uma amostra
         </h2>
-        <p className="hidden max-w-xs text-right text-sm text-(--muted) sm:block">
-          Projetos que eu criei sozinho e que estão no ar. Dá para abrir e usar.
-        </p>
       </div>
 
       <main id="projetos" className="flex scroll-mt-6 flex-col gap-6 pb-24 sm:gap-8">
@@ -84,6 +81,47 @@ export function App() {
           <ProjectPanel key={project.slug} project={project} index={index} />
         ))}
       </main>
+
+      <section className="border-t border-(--line) py-12 sm:py-16">
+        <h2 className="mb-6 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
+          Open source
+        </h2>
+        <ul className="grid gap-x-10 sm:grid-cols-2">
+          {openSource.map((lib) => (
+            <li
+              key={lib.slug}
+              className="flex flex-col gap-1 border-t border-(--line) py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+            >
+              <div className="min-w-0">
+                <a
+                  href={lib.github}
+                  onClick={() => track("projeto_aberto", { projeto: lib.slug, destino: "github" })}
+                  className="font-mono text-sm font-medium hover:underline"
+                >
+                  {lib.name}
+                </a>
+                <p className="mt-1 text-sm text-pretty text-(--muted)">{lib.description}</p>
+              </div>
+              <div className="flex shrink-0 gap-4 font-mono text-xs text-(--muted)">
+                <a
+                  href={lib.github}
+                  onClick={() => track("projeto_aberto", { projeto: lib.slug, destino: "github" })}
+                  className="hover:text-(--fg)"
+                >
+                  GitHub ↗
+                </a>
+                <a
+                  href={lib.npm}
+                  onClick={() => track("projeto_aberto", { projeto: lib.slug, destino: "npm" })}
+                  className="hover:text-(--fg)"
+                >
+                  npm ↗
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="border-t border-(--line) py-16 sm:py-24">
         <div className="mb-8 flex items-end justify-between gap-6">
