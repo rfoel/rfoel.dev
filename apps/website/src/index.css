@@ -99,3 +99,34 @@ html {
   background: color-mix(in srgb, var(--fg) 7%, transparent);
   font-weight: 500;
 }
+
+/* Formulário de contato do Pegada (f.js, Shadow DOM): as variáveis atravessam e seguem o tema */
+.pegada-contato {
+  --pegada-font: var(--font-sans);
+  --pegada-card: transparent;
+  --pegada-bg: transparent;
+  --pegada-ink: var(--fg);
+  --pegada-mute: var(--muted);
+  --pegada-line: var(--line);
+  --pegada-accent: var(--fg);
+  --pegada-on-accent: var(--bg);
+  min-height: 18rem;
+}
+/* O aviso só aparece se o formulário não surgir em 4 s (bloqueador, rede) */
+.pegada-contato-fallback {
+  color: var(--muted);
+  visibility: hidden;
+  animation: pegada-fallback 0s 4s forwards;
+}
+@keyframes pegada-fallback {
+  to {
+    visibility: visible;
+  }
+}
+.pegada-contato-fallback a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.pegada-contato:has([data-pegada-feedback]) > .pegada-contato-fallback {
+  display: none;
+}
