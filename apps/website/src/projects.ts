@@ -126,6 +126,33 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "gatobu",
+    name: "Gatobu",
+    kind: "Jogo",
+    url: "https://gatobu.com",
+    tagline: "Um gato caramelo voando de urubu pelo bairro.",
+    description:
+      "Corrida sem fim pela rua de um bairro brasileiro: troca de faixa, sobe por cima da kombi, dá um rasante por baixo do varal e pega os peixinhos. Tem desafio do dia com o mesmo percurso para todo mundo, missões, lojinha de enfeites e ranking, e abre no celular sem instalar nada.",
+    highlights: [
+      "Ranking conferido: o servidor refaz cada corrida",
+      "Desafio do dia, missões e lojinha",
+      "Fases bairro e praia, com noite e chuva",
+    ],
+    stack: ["Three.js", "Web Audio", "Lambda", "DynamoDB", "SES"],
+    links: [{ label: "gatobu.com", href: "https://gatobu.com" }],
+    image: {
+      src: "/projects/gatobu.jpg",
+      alt: "Corrida no Gatobu: o gato caramelo de óculos de aviador voa montado num urubu pela rua de um bairro, entre sobrados coloridos, postes com fiação, ipês e uma kombi vindo pela pista.",
+    },
+    theme: {
+      bg: "#1d4fa0",
+      fg: "#fbf8ef",
+      muted: "#c6d3ec",
+      accent: "#f5c542",
+      line: "#fbf8ef26",
+    },
+  },
+  {
     slug: "run",
     name: "run",
     kind: "Projeto pessoal",
