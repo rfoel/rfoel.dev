@@ -95,6 +95,8 @@ export function App() {
               <div className="min-w-0">
                 <a
                   href={lib.github}
+                  target="_blank"
+                  rel="noopener"
                   onClick={() => track("projeto_aberto", { projeto: lib.slug, destino: "github" })}
                   className="font-mono text-sm font-medium hover:underline"
                 >
@@ -105,6 +107,8 @@ export function App() {
               <div className="flex shrink-0 gap-4 font-mono text-xs text-(--muted)">
                 <a
                   href={lib.github}
+                  target="_blank"
+                  rel="noopener"
                   onClick={() => track("projeto_aberto", { projeto: lib.slug, destino: "github" })}
                   className="hover:text-(--fg)"
                 >
@@ -112,6 +116,8 @@ export function App() {
                 </a>
                 <a
                   href={lib.npm}
+                  target="_blank"
+                  rel="noopener"
                   onClick={() => track("projeto_aberto", { projeto: lib.slug, destino: "npm" })}
                   className="hover:text-(--fg)"
                 >
@@ -178,6 +184,8 @@ function ProjectPanel({ project, index }: { project: Project; index: number }) {
           <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
             <a
               href={project.url}
+              target="_blank"
+              rel="noopener"
               onClick={() => track("projeto_aberto", { projeto: project.slug, destino: "site" })}
               className="hover:text-(--p-accent)"
             >
@@ -214,6 +222,8 @@ function ProjectPanel({ project, index }: { project: Project; index: number }) {
             <a
               key={link.href}
               href={link.href}
+              target="_blank"
+              rel="noopener"
               onClick={() =>
                 track("projeto_aberto", { projeto: project.slug, destino: destination(link.href) })
               }

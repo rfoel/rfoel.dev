@@ -87,7 +87,11 @@ Com environment no `sub`, o job precisa rodar num environment com esse nome. Cri
 ```sh
 gh api -X PUT repos/minha-org/meu-app/environments/production \
   --input - <<< '{"deployment_branch_policy": {"protected_branches": false, "custom_branch_policies": true}}'
+```
 
+E a regra que deixa só a `main`:
+
+```sh
 gh api -X POST repos/minha-org/meu-app/environments/production/deployment-branch-policies \
   -f name=main -f type=branch
 ```

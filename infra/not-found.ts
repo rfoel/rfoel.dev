@@ -5,7 +5,8 @@
 // existe: um post que não existe virava o "acesso negado" do S3. E o indexPage serve a 404.html
 // com status 200. Então:
 // - na entrada (viewer request), um endereço que não é página conhecida (/, /blog/,
-//   /blog/<post>/) nem arquivo de um post conhecido vira /404.html, marcado num cabeçalho;
+//   /blog/<post>/) nem arquivo de um post conhecido (ou o /blog/feed.xml) vira /404.html,
+//   marcado num cabeçalho (um /blog/rss.xml dava o AccessDenied do S3);
 // - na saída (viewer response), esse pedido, ou um arquivo da raiz que não existe (/foo.xml,
 //   que volta como a página HTML do indexPage), passa a ter status 404.
 //
@@ -19,7 +20,7 @@ export function notFoundEdge(slugs: string[]) {
   const request = [
     `var _rq = event.request, _ru = _rq.uri;`,
     `_rq.headers["x-rfoel-path"] = { value: _ru };`,
-    `var _rk = /\\.[^/]*$/.test(_ru) ? !/^\\/blog\\/[^/]+\\//.test(_ru) || /${postFile}/.test(_ru) : /${page}/.test(_ru.replace(/\\/?$/, "/"));`,
+    `var _rk = /\\.[^/]*$/.test(_ru) ? !/^\\/blog\\//.test(_ru) || /^\\/blog\\/(feed\\.xml|index\\.html)$/.test(_ru) || /${postFile}/.test(_ru) : /${page}/.test(_ru.replace(/\\/?$/, "/"));`,
     `if (!_rk) { _rq.headers["x-rfoel-404"] = { value: "1" }; _rq.uri = "/404.html"; }`,
   ].join("\n");
 

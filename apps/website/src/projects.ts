@@ -85,7 +85,10 @@ export const projects: Project[] = [
       "MCP com login pelo navegador (OAuth)",
     ],
     stack: ["Lambda", "DynamoDB", "CloudFront", "React", "MCP"],
-    links: [{ label: "pegada.dev", href: "https://pegada.dev" }],
+    links: [
+      { label: "pegada.dev", href: "https://pegada.dev" },
+      { label: "Novidades", href: "https://pegada.dev/novidades" },
+    ],
     image: {
       src: "/projects/pegada.jpg",
       alt: "Conversa no site da Pegada: alguém pergunta por que as pessoas saem na página de preços e a Pegada responde que no celular são 74% e no computador 41%, com um gráfico de barras.",
@@ -112,7 +115,10 @@ export const projects: Project[] = [
       "Agentes de IA jogam pelo MCP",
     ],
     stack: ["Three.js", "Lambda", "DynamoDB", "SES", "MCP"],
-    links: [{ label: "retrucada.com", href: "https://retrucada.com" }],
+    links: [
+      { label: "retrucada.com", href: "https://retrucada.com" },
+      { label: "Novidades", href: "https://retrucada.com/novidades" },
+    ],
     image: {
       src: "/projects/retrucada.jpg",
       alt: "Partida de truco na Retrucada: um robô segura três cartas atrás de uma mesa amarela, com porção de batata e copos, e na frente estão as suas cartas, 3 de ouros, 7 de copas e 4 de espadas.",
