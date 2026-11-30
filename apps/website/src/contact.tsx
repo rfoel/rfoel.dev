@@ -26,8 +26,8 @@ export function Contact() {
           Bora conversar?
         </h2>
         <p className="mt-4 max-w-md text-lg text-pretty text-(--muted)">
-          Uma ideia, um projeto, uma vaga ou só um oi. Escreve aqui que a mensagem chega direto para
-          mim.
+          Não estou disponível para trabalhos agora, mas topo conversar sobre projetos que você quer
+          tirar do papel. Escreve aqui que a mensagem chega direto para mim.
         </p>
       </div>
 
