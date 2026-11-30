@@ -5,6 +5,15 @@ import type { PostMeta } from "./types.ts";
 // Mais novo primeiro; no mesmo dia, vale a ordem da lista
 export const POSTS: PostMeta[] = [
   {
+    slug: "rede-neural-do-zero",
+    date: "2026-11-30",
+    project: "retrucada",
+    title: "Uma rede neural que aprendeu truco do zero em 36 minutos",
+    description:
+      "Sem partidas de gente e sem copiar outro modelo, uma rede de 48 mil números aprendeu truco jogando contra si mesma. Ela ganha do robô difícil 6 vezes em 10, ficou em primeiro no ranking das IAs e agora é um nível novo na Mesa.",
+    original: "https://retrucada.com/blog/rede-neural-do-zero",
+  },
+  {
     slug: "campanhas-simuladas",
     date: "2026-11-30",
     project: "retrucada",
