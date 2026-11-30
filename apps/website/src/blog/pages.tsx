@@ -16,6 +16,9 @@ export function Layout({ children }: { children: ReactNode }) {
       <footer className="mt-24 flex flex-col gap-2 border-t border-(--line) py-8 text-sm text-(--muted) sm:flex-row sm:justify-between">
         <span>© {new Date().getFullYear()} Rafael Franco</span>
         <span className="flex gap-5">
+          <a href="mailto:oi@rfoel.dev" className="hover:text-(--fg)">
+            oi@rfoel.dev
+          </a>
           <a href="/blog/feed.xml" className="hover:text-(--fg)">
             RSS
           </a>

@@ -145,13 +145,18 @@ export function App() {
 
       <footer className="flex flex-col gap-2 border-t border-(--line) py-8 text-sm text-(--muted) sm:flex-row sm:justify-between">
         <span suppressHydrationWarning>© {new Date().getFullYear()} Rafael Franco</span>
-        <a
-          href="https://github.com/rfoel"
-          onClick={() => track("github_aberto", { origem: "rodape" })}
-          className="hover:text-(--fg)"
-        >
-          github.com/rfoel
-        </a>
+        <span className="flex gap-5">
+          <a href="mailto:oi@rfoel.dev" className="hover:text-(--fg)">
+            oi@rfoel.dev
+          </a>
+          <a
+            href="https://github.com/rfoel"
+            onClick={() => track("github_aberto", { origem: "rodape" })}
+            className="hover:text-(--fg)"
+          >
+            github.com/rfoel
+          </a>
+        </span>
       </footer>
     </div>
   );
