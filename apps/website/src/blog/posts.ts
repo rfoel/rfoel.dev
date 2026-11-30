@@ -14,6 +14,15 @@ export const POSTS: PostMeta[] = [
     original: "https://retrucada.com/blog/campanhas-simuladas",
   },
   {
+    slug: "abre-o-boteco",
+    date: "2026-11-27",
+    project: "retrucada",
+    title: "Fiz um truco 1×1 num boteco 3D, com um robô que não rouba",
+    description:
+      "A Retrucada abriu: truco paulista e mineiro 1 contra 1 num boteco 3D. Como o jogo esconde suas cartas, como o robô joga sem ver a sua mão, como provar que o embaralhar foi honesto e como é a campanha pela cidade.",
+    original: "https://retrucada.com/blog/abre-o-boteco",
+  },
+  {
     slug: "deploy-github-actions-oidc",
     date: "2026-11-26",
     project: "rfoel",
