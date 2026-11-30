@@ -1,9 +1,18 @@
-// Gerado a partir dos blogs do saci.cc e do Kaitenmate. Datas: cada post sai depois do recurso
+// Gerado a partir dos blogs do saci.cc, do Kaitenmate e da Retrucada. Datas: cada post sai depois do recurso
 // que apresenta e dos posts que linka. O texto de cada post fica em posts/<slug>.md, lido só no build.
 import type { PostMeta } from "./types.ts";
 
 // Mais novo primeiro; no mesmo dia, vale a ordem da lista
 export const POSTS: PostMeta[] = [
+  {
+    slug: "campanhas-simuladas",
+    date: "2026-11-30",
+    project: "retrucada",
+    title: "9 mil campanhas simuladas para acertar a vendinha da Retrucada",
+    description:
+      "Num dia, a vendinha da campanha mudou três vezes. O robô jogou 9 mil campanhas e 8 mil partidas para medir o que cada mexida e cada amuleto vale, e mostrou que a moedinha da sorte quase não fazia nada.",
+    original: "https://retrucada.com/blog/campanhas-simuladas",
+  },
   {
     slug: "deploy-github-actions-oidc",
     date: "2026-11-26",

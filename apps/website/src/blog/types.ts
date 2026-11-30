@@ -1,6 +1,6 @@
 // Um post do blog: o que listas e cabeçalhos precisam fica em posts.ts (vai para o navegador,
 // porque a home mostra os últimos posts); o texto fica em posts/<slug>.md, lido só no build.
-export type ProjectId = "saci" | "kaitenmate" | "rfoel";
+export type ProjectId = "saci" | "kaitenmate" | "retrucada" | "rfoel";
 
 export interface PostMeta {
   /** O endereço: /blog/<slug>/ */
@@ -17,6 +17,7 @@ export interface PostMeta {
 export const PROJECTS: Record<ProjectId, { name: string; color: string; blog: string }> = {
   saci: { name: "saci.cc", color: "#16a34a", blog: "no blog do saci.cc" },
   kaitenmate: { name: "Kaitenmate", color: "#c8452f", blog: "no blog do Kaitenmate" },
+  retrucada: { name: "Retrucada", color: "#c94f3d", blog: "no blog da Retrucada" },
   rfoel: { name: "rfoel.dev", color: "#78716c", blog: "aqui" },
 };
 
