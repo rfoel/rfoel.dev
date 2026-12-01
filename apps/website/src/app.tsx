@@ -14,134 +14,142 @@ const destination = (href: string) =>
 export function App() {
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-8">
-      <section className="grid items-center gap-8 pt-16 pb-16 sm:pt-24 lg:min-h-[88vh] lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-12 lg:py-12">
-        <div>
-          <p className="font-mono text-sm text-(--muted)">Oi, eu sou</p>
-          <h1 className="mt-3 font-display text-6xl leading-[0.9] font-extrabold tracking-tight sm:text-8xl">
-            Rafael Franco
-          </h1>
-          <p className="mt-8 text-2xl leading-snug font-medium tracking-tight sm:text-3xl">
-            Eu faço software <br />
-            <Rotator
-              phrases={[
-                "que dá gosto de usar.",
-                "do pixel ao servidor.",
-                "que conversa com IA.",
-                "que cabe no bolso.",
-                "só pra ver se dá certo.",
-              ]}
-            />
-          </p>
-          <p className="mt-6 max-w-xl text-lg text-pretty text-(--muted)">
-            Interface, código e infraestrutura: gosto de cuidar de tudo, e de ver gente usando no
-            fim. Aqui embaixo tem uma amostra.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <a
-              href="#projetos"
-              className="rounded-full select-none bg-(--fg) px-5 py-2.5 text-sm font-medium text-(--bg) transition hover:opacity-85"
-            >
-              Ver trabalhos ↓
-            </a>
-            <a
-              href="#contato"
-              className="rounded-full select-none px-5 py-2.5 text-sm font-medium ring-1 ring-(--line) transition hover:ring-(--muted)"
-            >
-              Contato
-            </a>
-            <a
-              href="/blog/"
-              className="rounded-full select-none px-5 py-2.5 text-sm font-medium ring-1 ring-(--line) transition hover:ring-(--muted)"
-            >
-              Blog
-            </a>
-            <a
-              href="https://github.com/rfoel"
-              onClick={() => track("github_aberto", { origem: "topo" })}
-              className="rounded-full select-none px-5 py-2.5 text-sm font-medium ring-1 ring-(--line) transition hover:ring-(--muted)"
-            >
-              GitHub ↗
+      <main>
+        <section className="grid items-center gap-8 pt-16 pb-16 sm:pt-24 lg:min-h-[88vh] lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-12 lg:py-12">
+          <div>
+            <p className="font-mono text-sm text-(--muted)">Oi, eu sou</p>
+            <h1 className="mt-3 font-display text-6xl leading-[0.9] font-extrabold tracking-tight sm:text-8xl">
+              Rafael Franco
+            </h1>
+            <p className="mt-8 text-2xl leading-snug font-medium tracking-tight sm:text-3xl">
+              Eu faço software <br />
+              <Rotator
+                phrases={[
+                  "que dá gosto de usar.",
+                  "do pixel ao servidor.",
+                  "que conversa com IA.",
+                  "que cabe no bolso.",
+                  "só pra ver se dá certo.",
+                ]}
+              />
+            </p>
+            <p className="mt-6 max-w-xl text-lg text-pretty text-(--muted)">
+              Interface, código e infraestrutura: gosto de cuidar de tudo, e de ver gente usando no
+              fim. Aqui embaixo tem uma amostra.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <a
+                href="#projetos"
+                className="rounded-full select-none bg-(--fg) px-5 py-2.5 text-sm font-medium text-(--bg) transition hover:opacity-85"
+              >
+                Ver trabalhos ↓
+              </a>
+              <a
+                href="#contato"
+                className="rounded-full select-none px-5 py-2.5 text-sm font-medium ring-1 ring-(--line) transition hover:ring-(--muted)"
+              >
+                Contato
+              </a>
+              <a
+                href="/blog/"
+                className="rounded-full select-none px-5 py-2.5 text-sm font-medium ring-1 ring-(--line) transition hover:ring-(--muted)"
+              >
+                Blog
+              </a>
+              <a
+                href="https://github.com/rfoel"
+                target="_blank"
+                rel="noopener"
+                onClick={() => track("github_aberto", { origem: "topo" })}
+                className="rounded-full select-none px-5 py-2.5 text-sm font-medium ring-1 ring-(--line) transition hover:ring-(--muted)"
+              >
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-[360px] sm:max-w-[460px] lg:max-w-none">
+            <Monogram className="w-full" />
+          </div>
+        </section>
+
+        <div className="mb-8 flex items-end justify-between gap-6 border-t border-(--line) pt-10">
+          <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+            Uma amostra
+          </h2>
+        </div>
+
+        <div id="projetos" className="flex scroll-mt-6 flex-col gap-6 pb-24 sm:gap-8">
+          {projects.map((project, index) => (
+            <ProjectPanel key={project.slug} project={project} index={index} />
+          ))}
+        </div>
+
+        <section className="border-t border-(--line) py-12 sm:py-16">
+          <h2 className="mb-6 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
+            Open source
+          </h2>
+          <ul className="grid gap-x-10 sm:grid-cols-2">
+            {openSource.map((lib) => (
+              <li
+                key={lib.slug}
+                className="flex flex-col gap-1 border-t border-(--line) py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+              >
+                <div className="min-w-0">
+                  <a
+                    href={lib.github}
+                    target="_blank"
+                    rel="noopener"
+                    onClick={() =>
+                      track("projeto_aberto", { projeto: lib.slug, destino: "github" })
+                    }
+                    className="font-mono text-sm font-medium hover:underline"
+                  >
+                    {lib.name}
+                  </a>
+                  <p className="mt-1 text-sm text-pretty text-(--muted)">{lib.description}</p>
+                </div>
+                <div className="flex shrink-0 gap-4 font-mono text-xs text-(--muted)">
+                  <a
+                    href={lib.github}
+                    target="_blank"
+                    rel="noopener"
+                    onClick={() =>
+                      track("projeto_aberto", { projeto: lib.slug, destino: "github" })
+                    }
+                    className="hover:text-(--fg)"
+                  >
+                    GitHub ↗
+                  </a>
+                  <a
+                    href={lib.npm}
+                    target="_blank"
+                    rel="noopener"
+                    onClick={() => track("projeto_aberto", { projeto: lib.slug, destino: "npm" })}
+                    className="hover:text-(--fg)"
+                  >
+                    npm ↗
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="border-t border-(--line) py-16 sm:py-24">
+          <div className="mb-8 flex items-end justify-between gap-6">
+            <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+              Do blog
+            </h2>
+            <a href="/blog/" className="text-sm font-medium text-(--muted) hover:text-(--fg)">
+              Todos os posts →
             </a>
           </div>
-        </div>
+          <PostList posts={POSTS.slice(0, 3)} />
+        </section>
 
-        <div className="relative mx-auto w-full max-w-[360px] sm:max-w-[460px] lg:max-w-none">
-          <Monogram className="w-full" />
-        </div>
-      </section>
-
-      <div className="mb-8 flex items-end justify-between gap-6 border-t border-(--line) pt-10">
-        <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-          Uma amostra
-        </h2>
-      </div>
-
-      <main id="projetos" className="flex scroll-mt-6 flex-col gap-6 pb-24 sm:gap-8">
-        {projects.map((project, index) => (
-          <ProjectPanel key={project.slug} project={project} index={index} />
-        ))}
+        <Contact />
       </main>
-
-      <section className="border-t border-(--line) py-12 sm:py-16">
-        <h2 className="mb-6 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
-          Open source
-        </h2>
-        <ul className="grid gap-x-10 sm:grid-cols-2">
-          {openSource.map((lib) => (
-            <li
-              key={lib.slug}
-              className="flex flex-col gap-1 border-t border-(--line) py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-            >
-              <div className="min-w-0">
-                <a
-                  href={lib.github}
-                  target="_blank"
-                  rel="noopener"
-                  onClick={() => track("projeto_aberto", { projeto: lib.slug, destino: "github" })}
-                  className="font-mono text-sm font-medium hover:underline"
-                >
-                  {lib.name}
-                </a>
-                <p className="mt-1 text-sm text-pretty text-(--muted)">{lib.description}</p>
-              </div>
-              <div className="flex shrink-0 gap-4 font-mono text-xs text-(--muted)">
-                <a
-                  href={lib.github}
-                  target="_blank"
-                  rel="noopener"
-                  onClick={() => track("projeto_aberto", { projeto: lib.slug, destino: "github" })}
-                  className="hover:text-(--fg)"
-                >
-                  GitHub ↗
-                </a>
-                <a
-                  href={lib.npm}
-                  target="_blank"
-                  rel="noopener"
-                  onClick={() => track("projeto_aberto", { projeto: lib.slug, destino: "npm" })}
-                  className="hover:text-(--fg)"
-                >
-                  npm ↗
-                </a>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="border-t border-(--line) py-16 sm:py-24">
-        <div className="mb-8 flex items-end justify-between gap-6">
-          <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Do blog
-          </h2>
-          <a href="/blog/" className="text-sm font-medium text-(--muted) hover:text-(--fg)">
-            Todos os posts →
-          </a>
-        </div>
-        <PostList posts={POSTS.slice(0, 3)} />
-      </section>
-
-      <Contact />
 
       <footer className="flex flex-col gap-2 border-t border-(--line) py-8 text-sm text-(--muted) sm:flex-row sm:justify-between">
         <span suppressHydrationWarning>© {new Date().getFullYear()} Rafael Franco</span>
@@ -151,6 +159,8 @@ export function App() {
           </a>
           <a
             href="https://github.com/rfoel"
+            target="_blank"
+            rel="noopener"
             onClick={() => track("github_aberto", { origem: "rodape" })}
             className="hover:text-(--fg)"
           >
@@ -253,7 +263,9 @@ function ProjectPanel({ project, index }: { project: Project; index: number }) {
             <span className="w-[42px]" />
           </div>
           <img
-            src={project.image.src}
+            src={`/projects/${project.slug}.webp`}
+            srcSet={`/projects/${project.slug}-600.webp 600w, /projects/${project.slug}.webp 1200w`}
+            sizes="(min-width: 1152px) 600px, (min-width: 1024px) 52vw, 100vw"
             alt={project.image.alt}
             width={1200}
             height={800}

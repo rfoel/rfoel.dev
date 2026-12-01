@@ -4,6 +4,7 @@
 // O CloudFront do SST completa /blog/x e /blog/x/ com /blog/x/index.html.
 import fs from "node:fs";
 import path from "node:path";
+import { Resvg } from "@resvg/resvg-js";
 import { postOgImage } from "./og.mjs";
 
 const SSR_DIR = "dist-ssr";
@@ -12,6 +13,10 @@ const SITE = "https://rfoel.dev";
 const ROOT = '<div id="root"></div>';
 const ssr = await import(`./${SSR_DIR}/entry-server.js`);
 const { POSTS, PROJECTS } = ssr;
+const BLOG_DESCRIPTION =
+  "O que Rafael Franco anda aprendendo construindo o saci.cc, o Kaitenmate, a Retrucada e outros projetos.";
+
+const AUTHOR = { "@type": "Person", name: "Rafael Franco", url: `${SITE}/` };
 
 const esc = (s) =>
   s.replace(
@@ -42,7 +47,13 @@ const setMeta = (html, attr, key, value) => {
 };
 
 // Uma página só de HTML: título, descrição, endereço e imagem próprios, sem o JavaScript da home
-function page({ body, title, description, url, type = "website", published, image, noindex }) {
+// Dados estruturados (schema.org) para o Google; "<" escapado para não fechar o <script>
+const jsonLd = (data) =>
+  `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...data }).replace(/</g, "\\u003c")}</script>`;
+
+const withHead = (html, extra) => html.replace("</head>", `    ${extra.join("\n    ")}\n  </head>`);
+
+function page({ body, title, description, url, type = "website", published, image, noindex, ld }) {
   let html = template
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/\s*<script type="module"[^>]*><\/script>/g, "")
@@ -62,7 +73,8 @@ function page({ body, title, description, url, type = "website", published, imag
   if (url) extra.push(`<link rel="canonical" href="${esc(url)}" />`);
   if (published) extra.push(`<meta property="article:published_time" content="${published}" />`);
   if (noindex) extra.push(`<meta name="robots" content="noindex" />`);
-  return html.replace("</head>", `    ${extra.join("\n    ")}\n  </head>`);
+  if (ld) extra.push(jsonLd(ld));
+  return withHead(html, extra);
 }
 
 function write(file, content) {
@@ -72,7 +84,26 @@ function write(file, content) {
 }
 
 // Home: hidratada no navegador (main.tsx)
-write("index.html", template.replace(ROOT, `<div id="root">${ssr.render()}</div>`));
+write(
+  "index.html",
+  withHead(template.replace(ROOT, `<div id="root">${ssr.render()}</div>`), [
+    `<link rel="canonical" href="${SITE}/" />`,
+    jsonLd({
+      ...AUTHOR,
+      email: "mailto:oi@rfoel.dev",
+      sameAs: ["https://github.com/rfoel"],
+      image: `${SITE}/og.png`,
+    }),
+  ]),
+);
+
+// Ícone da tela inicial do iPhone (o Safari não usa o favicon em SVG), feito do próprio favicon
+write(
+  "apple-touch-icon.png",
+  new Resvg(fs.readFileSync("public/favicon.svg"), { fitTo: { mode: "width", value: 180 } })
+    .render()
+    .asPng(),
+);
 
 write(
   "404.html",
@@ -89,8 +120,7 @@ write(
   page({
     body: ssr.renderBlogIndex(),
     title: "Blog — Rafael Franco",
-    description:
-      "O que Rafael Franco anda aprendendo construindo o saci.cc, o Kaitenmate e outros projetos.",
+    description: BLOG_DESCRIPTION,
     url: `${SITE}/blog/`,
   }),
 );
@@ -111,12 +141,25 @@ for (const post of POSTS) {
       type: "article",
       published: post.date,
       image: { url: `${SITE}/blog/${post.slug}/og.png`, alt: `${post.title} (${project.name})` },
+      ld: {
+        "@type": "BlogPosting",
+        headline: post.title,
+        description: post.description,
+        datePublished: post.date,
+        url: `${SITE}/blog/${post.slug}/`,
+        image: `${SITE}/blog/${post.slug}/og.png`,
+        inLanguage: "pt-BR",
+        author: AUTHOR,
+        ...(post.original ? { isBasedOn: post.original } : {}),
+      },
     }),
   );
 }
 
-// RSS
+// RSS, com o texto inteiro de cada post (endereços do site viram absolutos, para o leitor de RSS)
 const rssDate = (iso) => new Date(`${iso}T12:00:00Z`).toUTCString();
+const absolute = (html) => html.replace(/(src|href)="\/(?!\/)/g, `$1="${SITE}/`);
+const cdata = (html) => `<![CDATA[${html.replaceAll("]]>", "]]]]><![CDATA[>")}]]>`;
 const items = POSTS.map(
   (p) => `    <item>
       <title>${esc(p.title)}</title>
@@ -124,17 +167,20 @@ const items = POSTS.map(
       <guid>${SITE}/blog/${p.slug}/</guid>
       <pubDate>${rssDate(p.date)}</pubDate>
       <description>${esc(p.description)}</description>
+      <content:encoded>${cdata(absolute(ssr.postHtml(p.slug)))}</content:encoded>
     </item>`,
 ).join("\n");
 write(
   "blog/feed.xml",
   `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Blog do Rafael Franco</title>
     <link>${SITE}/blog/</link>
-    <description>O que eu ando aprendendo construindo o saci.cc, o Kaitenmate e outros projetos.</description>
+    <atom:link href="${SITE}/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <description>${esc(BLOG_DESCRIPTION)}</description>
     <language>pt-BR</language>
+    <lastBuildDate>${rssDate(POSTS[0].date)}</lastBuildDate>
 ${items}
   </channel>
 </rss>

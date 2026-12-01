@@ -12,6 +12,7 @@ import { NotFound } from "./not-found.tsx";
 // A home é hidratada no navegador (main.tsx); as páginas do blog ficam só em HTML.
 export { POSTS, PROJECTS };
 export { formatDate } from "./blog/types.ts";
+export { postHtml };
 
 export function render(): string {
   return renderToString(

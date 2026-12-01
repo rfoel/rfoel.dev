@@ -8,7 +8,8 @@ export type Project = {
   highlights: string[];
   stack: string[];
   links: { label: string; href: string }[];
-  image: { src: string; alt: string };
+  /** A captura fica em public/projects/<slug>.webp (1200×800) e <slug>-600.webp */
+  image: { alt: string };
   /** Cores da marca de cada projeto: o painel usa as cores dele, não as do portfolio. */
   theme: { bg: string; fg: string; muted: string; accent: string; line: string };
 };
@@ -33,7 +34,6 @@ export const projects: Project[] = [
       { label: "npm", href: "https://www.npmjs.com/package/saci.cc" },
     ],
     image: {
-      src: "/projects/saci.jpg",
       alt: "Página inicial do saci.cc: “Email temporário, grátis e sem cadastro”, com folhas sobre fundo verde e o botão vermelho “Criar email”.",
     },
     theme: {
@@ -60,7 +60,6 @@ export const projects: Project[] = [
     stack: ["Three.js", "WebSocket", "Lambda", "DynamoDB", "SES"],
     links: [{ label: "kaitenmate.com", href: "https://kaitenmate.com" }],
     image: {
-      src: "/projects/kaitenmate.jpg",
       alt: "Tabuleiro 3D do Kaitenmate no começo de uma partida: a faixa do meio é a esteira vermelha, cada peça está num pratinho e há sushis e hashis em volta.",
     },
     theme: {
@@ -90,7 +89,6 @@ export const projects: Project[] = [
       { label: "Novidades", href: "https://pegada.dev/novidades" },
     ],
     image: {
-      src: "/projects/pegada.jpg",
       alt: "Conversa no site da Pegada: alguém pergunta por que as pessoas saem na página de preços e a Pegada responde que no celular são 74% e no computador 41%, com um gráfico de barras.",
     },
     theme: {
@@ -120,7 +118,6 @@ export const projects: Project[] = [
       { label: "Novidades", href: "https://retrucada.com/novidades" },
     ],
     image: {
-      src: "/projects/retrucada.jpg",
       alt: "Partida de truco na Retrucada: um robô segura três cartas atrás de uma mesa amarela, com porção de batata e copos, e na frente estão as suas cartas, 3 de ouros, 7 de copas e 4 de espadas.",
     },
     theme: {
@@ -147,7 +144,6 @@ export const projects: Project[] = [
     stack: ["Three.js", "Web Audio", "Lambda", "DynamoDB", "SES"],
     links: [{ label: "gatobu.com", href: "https://gatobu.com" }],
     image: {
-      src: "/projects/gatobu.jpg",
       alt: "Corrida no Gatobu: o gato caramelo de óculos de aviador voa montado num urubu pela rua de um bairro, entre sobrados coloridos, postes com fiação, ipês e uma kombi vindo pela pista.",
     },
     theme: {
@@ -177,7 +173,6 @@ export const projects: Project[] = [
       { label: "GitHub", href: "https://github.com/rfoel/run" },
     ],
     image: {
-      src: "/projects/run.jpg",
       alt: "Calendário do run em novembro de 2026: cada dia mostra o tipo de treino (tiro, tempo, leve, prova), a distância, o ritmo e o traçado da corrida.",
     },
     theme: {

@@ -22,7 +22,12 @@ export function Layout({ children }: { children: ReactNode }) {
           <a href="/blog/feed.xml" className="hover:text-(--fg)">
             RSS
           </a>
-          <a href="https://github.com/rfoel" className="hover:text-(--fg)">
+          <a
+            href="https://github.com/rfoel"
+            target="_blank"
+            rel="noopener"
+            className="hover:text-(--fg)"
+          >
             github.com/rfoel
           </a>
         </span>
@@ -77,8 +82,9 @@ export function BlogIndex() {
           Blog
         </h1>
         <p className="mt-6 mb-12 max-w-2xl text-lg text-pretty text-(--muted)">
-          O que eu ando aprendendo enquanto construo o saci.cc, o Kaitenmate e o que mais aparecer:
-          testes de e-mail, agentes de IA e um xadrez que anda sozinho.
+          O que eu ando aprendendo enquanto construo o saci.cc, o Kaitenmate, a Retrucada e o que
+          mais aparecer: testes de e-mail, agentes de IA, um xadrez que anda sozinho e truco num
+          boteco 3D.
         </p>
         <PostList posts={POSTS} />
       </main>

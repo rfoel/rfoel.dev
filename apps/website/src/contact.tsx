@@ -4,7 +4,7 @@ import { track } from "./pegada.ts";
 // O formulário é o do Pegada (f.js), aberto dentro do #pegada-contato, com as cores e a fonte do
 // site (variáveis em index.css). A cada envio o f.js dispara "pegada:sent"; daí sai o evento.
 const FALLBACK =
-  '<p class="pegada-contato-fallback">O formulário não carregou. Me chama no <a href="https://github.com/rfoel">GitHub</a>.</p>';
+  '<p class="pegada-contato-fallback">O formulário não carregou. Me escreve em <a href="mailto:oi@rfoel.dev">oi@rfoel.dev</a>.</p>';
 
 export function Contact() {
   useEffect(() => {
