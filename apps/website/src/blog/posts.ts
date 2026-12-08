@@ -5,6 +5,15 @@ import type { PostMeta } from "./types.ts";
 // Mais novo primeiro; no mesmo dia, vale a ordem da lista
 export const POSTS: PostMeta[] = [
   {
+    slug: "ia-no-truco",
+    date: "2026-12-08",
+    project: "retrucada",
+    title: "34 modelos de IA jogaram truco. Quase todos perderam do robô",
+    description:
+      "34 modelos de linguagem, de Claude a Gemini, GPT, DeepSeek e Qwen, jogaram truco contra os robôs da Retrucada, valendo nota. Só 5 ganharam alguma partida. Em primeiro ficou uma rede de 200 KB que só sabe truco.",
+    original: "https://retrucada.com/blog/ia-no-truco",
+  },
+  {
     slug: "rede-neural-do-zero",
     date: "2026-11-30",
     project: "retrucada",
