@@ -5,6 +5,16 @@ import type { PostMeta } from "./types.ts";
 // Mais novo primeiro; no mesmo dia, vale a ordem da lista
 export const POSTS: PostMeta[] = [
   {
+    slug: "rede-neural-manias",
+    date: "2026-12-10",
+    project: "retrucada",
+    title:
+      "Dei memória à rede neural para ela ler o adversário. O que a deixou mais forte foi outra coisa",
+    description:
+      "Quis que a rede neural da Retrucada se adaptasse a quem joga contra ela. A memória do adversário quase não ajudou, mas treinar contra robôs com manias levou a rede de 59% para 66% de vitórias contra o robô difícil.",
+    original: "https://retrucada.com/blog/rede-neural-manias",
+  },
+  {
     slug: "ia-no-truco",
     date: "2026-12-08",
     project: "retrucada",
