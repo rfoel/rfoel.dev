@@ -2,10 +2,9 @@ import type { CSSProperties } from "react";
 import { PostList } from "./blog/pages.tsx";
 import { POSTS } from "./blog/posts.ts";
 import { Contact } from "./contact.tsx";
-import { Monogram } from "./monogram.tsx";
+import { Hero } from "./hero.tsx";
 import { track } from "./pegada.ts";
 import { openSource, personalProjects, type Project, products } from "./projects.ts";
-import { Rotator } from "./rotator.tsx";
 
 // Para o evento projeto_aberto: para onde o link leva
 const destination = (href: string) =>
@@ -15,63 +14,7 @@ export function App() {
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-8">
       <main>
-        <section className="grid items-center gap-8 pt-16 pb-16 sm:pt-24 lg:min-h-[88vh] lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-12 lg:py-12">
-          <div>
-            <p className="font-mono text-sm text-(--muted)">Oi, eu sou</p>
-            <h1 className="mt-3 font-display text-6xl leading-[0.9] font-extrabold tracking-tight sm:text-8xl">
-              Rafael Franco
-            </h1>
-            <p className="mt-8 text-2xl leading-snug font-medium tracking-tight sm:text-3xl">
-              Eu faço software <br />
-              <Rotator
-                phrases={[
-                  "que dá gosto de usar.",
-                  "do pixel ao servidor.",
-                  "que conversa com IA.",
-                  "que cabe no bolso.",
-                  "só pra ver se dá certo.",
-                ]}
-              />
-            </p>
-            <p className="mt-6 max-w-xl text-lg text-pretty text-(--muted)">
-              Interface, código e infraestrutura: gosto de cuidar de tudo, e de ver gente usando no
-              fim. Aqui embaixo tem uma amostra.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <a
-                href="#projetos"
-                className="rounded-full select-none bg-(--fg) px-5 py-2.5 text-sm font-medium text-(--bg) transition hover:opacity-85"
-              >
-                Ver trabalhos ↓
-              </a>
-              <a
-                href="#contato"
-                className="rounded-full select-none px-5 py-2.5 text-sm font-medium ring-1 ring-(--line) transition hover:ring-(--muted)"
-              >
-                Contato
-              </a>
-              <a
-                href="/blog/"
-                className="rounded-full select-none px-5 py-2.5 text-sm font-medium ring-1 ring-(--line) transition hover:ring-(--muted)"
-              >
-                Blog
-              </a>
-              <a
-                href="https://github.com/rfoel"
-                target="_blank"
-                rel="noopener"
-                onClick={() => track("github_aberto", { origem: "topo" })}
-                className="rounded-full select-none px-5 py-2.5 text-sm font-medium ring-1 ring-(--line) transition hover:ring-(--muted)"
-              >
-                GitHub ↗
-              </a>
-            </div>
-          </div>
-
-          <div className="relative mx-auto w-full max-w-[360px] sm:max-w-[460px] lg:max-w-none">
-            <Monogram className="w-full" />
-          </div>
-        </section>
+        <Hero />
 
         <div className="mb-8 flex items-end justify-between gap-6 border-t border-(--line) pt-10">
           <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
@@ -85,7 +28,7 @@ export function App() {
           ))}
         </div>
 
-        <section className="border-t border-(--line) py-12 sm:py-16">
+        <section id="pessoais" className="scroll-mt-6 border-t border-(--line) py-12 sm:py-16">
           <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
             Projetos pessoais
           </h2>

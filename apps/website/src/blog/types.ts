@@ -16,7 +16,7 @@ export interface PostMeta {
   original?: string;
 }
 
-// A cor de cada projeto vem de projects.ts, a mesma das partículas do monograma
+// A cor de cada projeto vem de projects.ts, a mesma do sublinhado na abertura da home
 export const PROJECTS: Record<ProjectId, { name: string; color: string; blog: string }> = {
   saci: { name: "saci.cc", color: projectColor("saci"), blog: "no blog do saci.cc" },
   kaitenmate: {

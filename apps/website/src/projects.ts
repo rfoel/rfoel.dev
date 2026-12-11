@@ -12,8 +12,10 @@ export type Project = {
   image: { alt: string };
   /** Cores da marca de cada projeto: o painel usa as cores dele, não as do portfolio. */
   theme: { bg: string; fg: string; muted: string; accent: string; line: string };
-  /** A cor do projeto no fundo do site: partículas do monograma e a tag dos posts no blog */
+  /** A cor do projeto no fundo do site: sublinhado na abertura e a tag dos posts no blog */
   color: string;
+  /** O projeto numa expressão, em minúscula, para a frase da abertura: "um email temporário para testes" */
+  pitch: string;
   /** Ferramenta que fiz para mim: vai para "Projetos pessoais", num cartão menor, e não num painel */
   personal?: true;
 };
@@ -21,6 +23,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "saci",
+    pitch: "um email temporário para testes",
     color: "#16a34a",
     name: "saci.cc",
     kind: "Ferramenta para devs",
@@ -51,6 +54,7 @@ export const projects: Project[] = [
   },
   {
     slug: "kaitenmate",
+    pitch: "xadrez numa esteira de sushi",
     color: "#c8452f",
     name: "Kaitenmate",
     kind: "Jogo",
@@ -78,6 +82,7 @@ export const projects: Project[] = [
   },
   {
     slug: "pegada",
+    pitch: "um analytics que responde pelo Claude",
     color: "#2f45f5",
     name: "Pegada",
     kind: "Analytics",
@@ -108,6 +113,7 @@ export const projects: Project[] = [
   },
   {
     slug: "retrucada",
+    pitch: "truco num boteco 3D",
     color: "#c94f3d",
     name: "Retrucada",
     kind: "Jogo",
@@ -138,6 +144,7 @@ export const projects: Project[] = [
   },
   {
     slug: "gatobu",
+    pitch: "um gato voando de urubu pelo bairro",
     color: "#f5c542",
     name: "Gatobu",
     kind: "Jogo",
@@ -165,6 +172,7 @@ export const projects: Project[] = [
   },
   {
     slug: "run",
+    pitch: "um diário de corridas com treinador",
     color: "#a3d10a",
     personal: true,
     name: "run",
@@ -196,6 +204,7 @@ export const projects: Project[] = [
   },
   {
     slug: "charmera",
+    pitch: "um app para tirar as fotos de uma câmera de chaveiro",
     color: "#e30613",
     personal: true,
     name: "Charmera",
@@ -224,6 +233,7 @@ export const projects: Project[] = [
   },
   {
     slug: "dash92",
+    pitch: "o painel de um Honda dos anos 90 no iPhone",
     color: "#ff4655",
     personal: true,
     name: "Dash92",

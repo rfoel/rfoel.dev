@@ -10,20 +10,6 @@
   --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, monospace;
   --font-display:
     "Bricolage Grotesque Variable", "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --animate-rise: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(0.45em);
-      filter: blur(4px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-      filter: none;
-    }
-  }
 }
 
 :root {
@@ -62,9 +48,6 @@ html {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .animate-rise {
-    animation: none;
   }
 }
 
