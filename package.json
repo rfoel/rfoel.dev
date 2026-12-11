@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vp run website#dev",
     "prepare": "vp config",
-    "ready": "vp fmt && vp lint && vp run test -r && vp run build -r"
+    "ready": "vp fmt && vp lint && vp run -r test && vp run -r build"
   },
   "dependencies": {
     "sst": "4.5.12"
