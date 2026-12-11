@@ -209,6 +209,32 @@ export const projects: Project[] = [
       line: "#1c171426",
     },
   },
+  {
+    slug: "dash92",
+    name: "Dash92",
+    kind: "App iOS",
+    url: "https://github.com/rfoel/dash92",
+    tagline: "Painel digital no iPhone para Honda de 1992 a 1995.",
+    description:
+      "Um adaptador Bluetooth barato no conector de diagnóstico e o iPhone vira o painel do carro: conta-giros, velocidade, 12 sensores, códigos de falha da injeção, consumo e viagens gravadas com GPS. O app lê a memória da ECU direto pela linha K, e nada sai do celular.",
+    highlights: [
+      "Lê e apaga os códigos de falha da injeção",
+      "Consumo pelos bicos injetores, calibrado a cada tanque cheio",
+      "Grava a viagem sozinho quando a ignição liga",
+    ],
+    stack: ["SwiftUI", "Core Bluetooth", "Swift Charts", "MapKit", "WidgetKit"],
+    links: [{ label: "GitHub", href: "https://github.com/rfoel/dash92" }],
+    image: {
+      alt: "O Dash92 no iPhone, deitado e em pé: conta-giros em 7.682 rpm com o VTEC aceso em vermelho, velocímetro em 144 km/h, temperatura do motor, nível de combustível e a luz da injeção no meio.",
+    },
+    theme: {
+      bg: "#18181b",
+      fg: "#fafafa",
+      muted: "#a1a1aa",
+      accent: "#ff4655",
+      line: "#ffffff21",
+    },
+  },
 ];
 
 /** Bibliotecas abertas: aparecem numa lista discreta, sem painel nem imagem. */
