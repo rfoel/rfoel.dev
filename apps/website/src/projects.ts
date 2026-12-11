@@ -183,6 +183,32 @@ export const projects: Project[] = [
       line: "#ffffff21",
     },
   },
+  {
+    slug: "charmera",
+    name: "Charmera",
+    kind: "App iOS",
+    url: "https://github.com/rfoel/charmera",
+    tagline: "As fotos da Kodak Charmera no iPhone, pelo cabo.",
+    description:
+      "A Charmera, a câmera de chaveiro da Kodak, aparece no USB como um pendrive: as fotos não têm EXIF e os vídeos são AVI, que o iPhone não abre. O app lê o cartão pelo cabo, mostra tudo separado por dia e importa para o Fotos num toque, com a data certa e os vídeos convertidos.",
+    highlights: [
+      "Data gravada no EXIF, sem recomprimir a foto",
+      "Vídeo AVI convertido para HEVC, com o som no tempo certo",
+      "Nada é importado duas vezes",
+    ],
+    stack: ["SwiftUI", "AVFoundation", "ImageIO", "PhotoKit"],
+    links: [{ label: "GitHub", href: "https://github.com/rfoel/charmera" }],
+    image: {
+      alt: "Três telas do Charmera no iPhone: a grade de fotos e vídeos separada por dia com o botão “Import 16 New”, uma foto aberta em tela cheia com a data no estilo da câmera e a grade no modo escuro importando 2 de 16.",
+    },
+    theme: {
+      bg: "#fab617",
+      fg: "#1c1714",
+      muted: "#4d3b0f",
+      accent: "#c4000f",
+      line: "#1c171426",
+    },
+  },
 ];
 
 /** Bibliotecas abertas: aparecem numa lista discreta, sem painel nem imagem. */

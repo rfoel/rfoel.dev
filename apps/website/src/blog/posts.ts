@@ -5,6 +5,14 @@ import type { PostMeta } from "./types.ts";
 // Mais novo primeiro; no mesmo dia, vale a ordem da lista
 export const POSTS: PostMeta[] = [
   {
+    slug: "charmera",
+    date: "2026-12-11",
+    project: "rfoel",
+    title: "Um app iOS só para tirar as fotos da Kodak Charmera",
+    description:
+      "A câmera de chaveiro da Kodak grava fotos sem EXIF, vídeos em AVI e mente o frame rate. Como o app lê o cartão pelo cabo, escreve a data sem recomprimir a foto e converte os vídeos com o som no tempo certo.",
+  },
+  {
     slug: "rede-neural-manias",
     date: "2026-12-10",
     project: "retrucada",
