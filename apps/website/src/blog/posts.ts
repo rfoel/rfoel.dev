@@ -7,7 +7,7 @@ export const POSTS: PostMeta[] = [
   {
     slug: "dash92",
     date: "2026-12-11",
-    project: "rfoel",
+    project: "dash92",
     title: "Transformei o iPhone no painel de um Honda dos anos 90",
     description:
       "Os Honda de 1992 a 1995 têm uma ECU que só fala por um fio. Como o Dash92 lê a memória dela pela linha K, percebe que a chave desligou, grava viagens em segundo plano e calcula o consumo pelos bicos injetores.",
@@ -15,7 +15,7 @@ export const POSTS: PostMeta[] = [
   {
     slug: "charmera",
     date: "2026-12-11",
-    project: "rfoel",
+    project: "charmera",
     title: "Um app iOS só para tirar as fotos da Kodak Charmera",
     description:
       "A câmera de chaveiro da Kodak grava fotos sem EXIF, vídeos em AVI e mente o frame rate. Como o app lê o cartão pelo cabo, escreve a data sem recomprimir a foto e converte os vídeos com o som no tempo certo.",

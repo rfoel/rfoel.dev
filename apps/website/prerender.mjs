@@ -83,10 +83,22 @@ function write(file, content) {
   console.log(`wrote /${file}`);
 }
 
+// A descrição da home lista os projetos de projects.ts: "saci.cc, Kaitenmate, … e Dash92"
+const names = new Intl.ListFormat("pt-BR", { type: "conjunction" }).format(
+  ssr.projects.map((p) => p.name),
+);
+const HOME_DESCRIPTION = `Rafael Franco faz software do pixel ao servidor. Uma amostra: ${names}.`;
+const homeTemplate = setMeta(
+  setMeta(template, "name", "description", HOME_DESCRIPTION),
+  "property",
+  "og:description",
+  HOME_DESCRIPTION,
+);
+
 // Home: hidratada no navegador (main.tsx)
 write(
   "index.html",
-  withHead(template.replace(ROOT, `<div id="root">${ssr.render()}</div>`), [
+  withHead(homeTemplate.replace(ROOT, `<div id="root">${ssr.render()}</div>`), [
     `<link rel="canonical" href="${SITE}/" />`,
     jsonLd({
       ...AUTHOR,

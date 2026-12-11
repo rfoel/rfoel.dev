@@ -22,8 +22,9 @@ jobs:
       # Os tipos do sst.config.ts (.sst/platform) só existem depois do sst install
       - run: vp exec sst install
 
-      # Erro de formato, lint, tipo ou build para tudo antes do deploy
+      # Erro de formato, lint, tipo, teste ou build para tudo antes do deploy
       - run: vp check
+      - run: vp test
       - run: vp run -r build
         working-directory: apps/website
 

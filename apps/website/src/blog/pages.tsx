@@ -83,8 +83,8 @@ export function BlogIndex() {
         </h1>
         <p className="mt-6 mb-12 max-w-2xl text-lg text-pretty text-(--muted)">
           O que eu ando aprendendo enquanto construo o saci.cc, o Kaitenmate, a Retrucada e o que
-          mais aparecer: testes de e-mail, agentes de IA, um xadrez que anda sozinho e truco num
-          boteco 3D.
+          mais aparecer: testes de e-mail, agentes de IA, um xadrez que anda sozinho, truco num
+          boteco 3D e apps de iPhone para uma câmera de chaveiro e um carro dos anos 90.
         </p>
         <PostList posts={POSTS} />
       </main>

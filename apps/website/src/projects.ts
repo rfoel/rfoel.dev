@@ -12,11 +12,16 @@ export type Project = {
   image: { alt: string };
   /** Cores da marca de cada projeto: o painel usa as cores dele, não as do portfolio. */
   theme: { bg: string; fg: string; muted: string; accent: string; line: string };
+  /** A cor do projeto no fundo do site: partículas do monograma e a tag dos posts no blog */
+  color: string;
+  /** Ferramenta que fiz para mim: vai para "Projetos pessoais", num cartão menor, e não num painel */
+  personal?: true;
 };
 
 export const projects: Project[] = [
   {
     slug: "saci",
+    color: "#16a34a",
     name: "saci.cc",
     kind: "Ferramenta para devs",
     url: "https://saci.cc",
@@ -46,6 +51,7 @@ export const projects: Project[] = [
   },
   {
     slug: "kaitenmate",
+    color: "#c8452f",
     name: "Kaitenmate",
     kind: "Jogo",
     url: "https://kaitenmate.com",
@@ -72,6 +78,7 @@ export const projects: Project[] = [
   },
   {
     slug: "pegada",
+    color: "#2f45f5",
     name: "Pegada",
     kind: "Analytics",
     url: "https://pegada.dev",
@@ -101,6 +108,7 @@ export const projects: Project[] = [
   },
   {
     slug: "retrucada",
+    color: "#c94f3d",
     name: "Retrucada",
     kind: "Jogo",
     url: "https://retrucada.com",
@@ -130,6 +138,7 @@ export const projects: Project[] = [
   },
   {
     slug: "gatobu",
+    color: "#f5c542",
     name: "Gatobu",
     kind: "Jogo",
     url: "https://gatobu.com",
@@ -156,8 +165,10 @@ export const projects: Project[] = [
   },
   {
     slug: "run",
+    color: "#a3d10a",
+    personal: true,
     name: "run",
-    kind: "Projeto pessoal",
+    kind: "Web e app iOS",
     url: "https://run.rfoel.dev",
     tagline: "Toda corrida. Todo km.",
     description:
@@ -185,6 +196,8 @@ export const projects: Project[] = [
   },
   {
     slug: "charmera",
+    color: "#e30613",
+    personal: true,
     name: "Charmera",
     kind: "App iOS",
     url: "https://github.com/rfoel/charmera",
@@ -211,6 +224,8 @@ export const projects: Project[] = [
   },
   {
     slug: "dash92",
+    color: "#ff4655",
+    personal: true,
     name: "Dash92",
     kind: "App iOS",
     url: "https://github.com/rfoel/dash92",
@@ -236,6 +251,17 @@ export const projects: Project[] = [
     },
   },
 ];
+
+/** Os produtos, cada um num painel grande na home */
+export const products = projects.filter((p) => !p.personal);
+/** As ferramentas que fiz para mim, em cartões menores */
+export const personalProjects = projects.filter((p) => p.personal);
+
+export function projectColor(slug: string): string {
+  const project = projects.find((p) => p.slug === slug);
+  if (!project) throw new Error(`Projeto desconhecido: ${slug}`);
+  return project.color;
+}
 
 /** Bibliotecas abertas: aparecem numa lista discreta, sem painel nem imagem. */
 export type OpenSource = {

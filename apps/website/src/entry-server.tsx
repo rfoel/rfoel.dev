@@ -11,6 +11,7 @@ import { NotFound } from "./not-found.tsx";
 // aparece antes do JavaScript e chega a robôs que não rodam JavaScript.
 // A home é hidratada no navegador (main.tsx); as páginas do blog ficam só em HTML.
 export { POSTS, PROJECTS };
+export { projects } from "./projects.ts";
 export { formatDate } from "./blog/types.ts";
 export { postHtml };
 

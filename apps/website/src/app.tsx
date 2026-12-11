@@ -4,7 +4,7 @@ import { POSTS } from "./blog/posts.ts";
 import { Contact } from "./contact.tsx";
 import { Monogram } from "./monogram.tsx";
 import { track } from "./pegada.ts";
-import { openSource, type Project, projects } from "./projects.ts";
+import { openSource, personalProjects, type Project, products } from "./projects.ts";
 import { Rotator } from "./rotator.tsx";
 
 // Para o evento projeto_aberto: para onde o link leva
@@ -80,10 +80,25 @@ export function App() {
         </div>
 
         <div id="projetos" className="flex scroll-mt-6 flex-col gap-6 pb-24 sm:gap-8">
-          {projects.map((project, index) => (
+          {products.map((project, index) => (
             <ProjectPanel key={project.slug} project={project} index={index} />
           ))}
         </div>
+
+        <section className="border-t border-(--line) py-12 sm:py-16">
+          <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
+            Projetos pessoais
+          </h2>
+          <p className="mt-2 mb-8 max-w-2xl text-pretty text-(--muted)">
+            Coisas que eu fiz para mim: um treinador de corrida, um jeito de tirar as fotos de uma
+            câmera de chaveiro e o painel de um Honda dos anos 90 no iPhone.
+          </p>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {personalProjects.map((project) => (
+              <PersonalCard key={project.slug} project={project} />
+            ))}
+          </div>
+        </section>
 
         <section className="border-t border-(--line) py-12 sm:py-16">
           <h2 className="mb-6 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
@@ -172,15 +187,37 @@ export function App() {
   );
 }
 
-function ProjectPanel({ project, index }: { project: Project; index: number }) {
-  const { theme } = project;
-  const style = {
+// As cores do projeto viram variáveis de CSS: o painel e o cartão usam as dele, não as do portfolio
+function themeStyle({ theme }: Project) {
+  return {
     "--p-bg": theme.bg,
     "--p-fg": theme.fg,
     "--p-muted": theme.muted,
     "--p-accent": theme.accent,
     "--p-line": theme.line,
   } as CSSProperties;
+}
+
+function ProjectLinks({ project }: { project: Project }) {
+  return project.links.map((link) => (
+    <a
+      key={link.href}
+      href={link.href}
+      target="_blank"
+      rel="noopener"
+      onClick={() =>
+        track("projeto_aberto", { projeto: project.slug, destino: destination(link.href) })
+      }
+      className="inline-flex items-center gap-1 font-medium underline decoration-(--p-accent) decoration-2 underline-offset-4 hover:text-(--p-accent)"
+    >
+      {link.label}
+      <span aria-hidden>↗</span>
+    </a>
+  ));
+}
+
+function ProjectPanel({ project, index }: { project: Project; index: number }) {
+  const style = themeStyle(project);
 
   return (
     <article
@@ -233,21 +270,7 @@ function ProjectPanel({ project, index }: { project: Project; index: number }) {
         </ul>
 
         <div className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-2">
-          {project.links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              target="_blank"
-              rel="noopener"
-              onClick={() =>
-                track("projeto_aberto", { projeto: project.slug, destino: destination(link.href) })
-              }
-              className="inline-flex items-center gap-1 font-medium underline decoration-(--p-accent) decoration-2 underline-offset-4 hover:text-(--p-accent)"
-            >
-              {link.label}
-              <span aria-hidden>↗</span>
-            </a>
-          ))}
+          <ProjectLinks project={project} />
         </div>
       </div>
 
@@ -273,6 +296,53 @@ function ProjectPanel({ project, index }: { project: Project; index: number }) {
             className="block w-full"
           />
         </figure>
+      </div>
+    </article>
+  );
+}
+
+// Projeto pessoal: cartão menor, com a imagem sem a moldura de navegador (são apps e telas soltas)
+function PersonalCard({ project }: { project: Project }) {
+  return (
+    <article
+      id={project.slug}
+      style={themeStyle(project)}
+      className="group flex scroll-mt-6 flex-col overflow-hidden rounded-3xl bg-(--p-bg) text-(--p-fg) ring-1 ring-(--p-line)"
+    >
+      <div className="p-3 pb-0">
+        <img
+          src={`/projects/${project.slug}-600.webp`}
+          srcSet={`/projects/${project.slug}-600.webp 600w, /projects/${project.slug}.webp 1200w`}
+          sizes="(min-width: 1152px) 360px, (min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
+          alt={project.image.alt}
+          width={1200}
+          height={800}
+          loading="lazy"
+          className="block w-full rounded-2xl ring-1 ring-(--p-line) transition duration-500 ease-out group-hover:-translate-y-1"
+        />
+      </div>
+      <div className="flex flex-1 flex-col gap-3 p-6">
+        <span className="font-mono text-xs tracking-wide text-(--p-muted) uppercase">
+          {project.kind}
+        </span>
+        <h3 className="font-display text-2xl font-extrabold tracking-tight">
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener"
+            onClick={() =>
+              track("projeto_aberto", { projeto: project.slug, destino: destination(project.url) })
+            }
+            className="hover:text-(--p-accent)"
+          >
+            {project.name}
+          </a>
+        </h3>
+        <p className="font-medium text-pretty">{project.tagline}</p>
+        <p className="text-sm text-pretty text-(--p-muted)">{project.description}</p>
+        <div className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-2 text-sm">
+          <ProjectLinks project={project} />
+        </div>
       </div>
     </article>
   );

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { track } from "./pegada.ts";
+import { projects } from "./projects.ts";
 
 // O "R" do favicon (viewBox 256), desenhado com partículas.
 const PATHS = [
@@ -8,18 +9,8 @@ const PATHS = [
 ];
 // Centro e altura do desenho dentro do viewBox
 const GLYPH = { cx: 128.5, cy: 127, height: 208 };
-// Cores dos projetos: algumas partículas ganham uma delas
-// (saci.cc, Kaitenmate, Pegada, run, Retrucada, Gatobu, Charmera, Dash92)
-const ACCENTS = [
-  "#16a34a",
-  "#c8452f",
-  "#2f45f5",
-  "#a3d10a",
-  "#9e3a2c",
-  "#f5c542",
-  "#e30613",
-  "#ff4655",
-];
+// Cores dos projetos (projects.ts): algumas partículas ganham uma delas
+const ACCENTS = projects.map((p) => p.color);
 
 type Particle = {
   x: number;
