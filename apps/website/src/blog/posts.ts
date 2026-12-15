@@ -5,6 +5,14 @@ import type { PostMeta } from "./types.ts";
 // Mais novo primeiro; no mesmo dia, vale a ordem da lista
 export const POSTS: PostMeta[] = [
   {
+    slug: "aws-quase-de-graca",
+    date: "2026-12-15",
+    project: "rfoel",
+    title: "Todos os meus projetos rodam na AWS por US$ 6 por mês",
+    description:
+      "A fatura de novembro linha por linha: site, API, banco, email e arquivos de seis domínios por US$ 6,13, sem Vercel, Supabase ou Resend. A stack que se repete em todo projeto e como SST e IA tiraram a curva de aprendizado.",
+  },
+  {
     slug: "dash92",
     date: "2026-12-11",
     project: "dash92",
