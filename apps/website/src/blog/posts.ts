@@ -89,7 +89,6 @@ export const POSTS: PostMeta[] = [
     title: "A esteira favorecia as brancas, e quem percebeu primeiro foi um agente de IA",
     description:
       "Um agente de IA que jogava Kaitenmate desconfiou que a esteira dava vantagem às brancas. 3.000 partidas de robô contra robô deram razão a ele e escolheram a regra nova.",
-    original: "https://kaitenmate.com/blog/pt/fairer-conveyor",
   },
   {
     slug: "otp-token",

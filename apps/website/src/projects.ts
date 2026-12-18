@@ -58,7 +58,7 @@ export const projects: Project[] = [
     color: "#c8452f",
     name: "Kaitenmate",
     kind: "Jogo",
-    url: "https://kaitenmate.com",
+    url: "https://github.com/rfoel/kaitenmate",
     tagline: "Xadrez numa esteira de sushi.",
     description:
       "Cada metade do tabuleiro é uma esteira que empurra as peças para o centro, peças novas chegam por uma fila, tipo Tetris, e cada captura vira um pratinho na sua conta. Dá para jogar contra o robô, online com um amigo, ou deixar o seu agente de IA jogar pela API.",
@@ -68,7 +68,7 @@ export const projects: Project[] = [
       "Motor determinístico: toda partida vira replay",
     ],
     stack: ["Three.js", "WebSocket", "Lambda", "DynamoDB", "SES"],
-    links: [{ label: "kaitenmate.com", href: "https://kaitenmate.com" }],
+    links: [{ label: "GitHub", href: "https://github.com/rfoel/kaitenmate" }],
     image: {
       alt: "Tabuleiro 3D do Kaitenmate no começo de uma partida: a faixa do meio é a esteira vermelha, cada peça está num pratinho e há sushis e hashis em volta.",
     },
@@ -148,7 +148,7 @@ export const projects: Project[] = [
     color: "#f5c542",
     name: "Gatobu",
     kind: "Jogo",
-    url: "https://gatobu.com",
+    url: "https://github.com/rfoel/gatobu",
     tagline: "Um gato caramelo voando de urubu pelo bairro.",
     description:
       "Corrida sem fim pela rua de um bairro brasileiro: troca de faixa, sobe por cima da kombi, dá um rasante por baixo do varal e pega os peixinhos. Tem desafio do dia com o mesmo percurso para todo mundo, missões, lojinha de enfeites e ranking, e abre no celular sem instalar nada.",
@@ -158,7 +158,7 @@ export const projects: Project[] = [
       "Fases bairro e praia, com noite e chuva",
     ],
     stack: ["Three.js", "Web Audio", "Lambda", "DynamoDB", "SES"],
-    links: [{ label: "gatobu.com", href: "https://gatobu.com" }],
+    links: [{ label: "GitHub", href: "https://github.com/rfoel/gatobu" }],
     image: {
       alt: "Corrida no Gatobu: o gato caramelo de óculos de aviador voa montado num urubu pela rua de um bairro, entre sobrados coloridos, postes com fiação, ipês e uma kombi vindo pela pista.",
     },

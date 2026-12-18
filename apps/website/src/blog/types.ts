@@ -22,7 +22,7 @@ export const PROJECTS: Record<ProjectId, { name: string; color: string; blog: st
   kaitenmate: {
     name: "Kaitenmate",
     color: projectColor("kaitenmate"),
-    blog: "no blog do Kaitenmate",
+    blog: "aqui",
   },
   retrucada: { name: "Retrucada", color: projectColor("retrucada"), blog: "no blog da Retrucada" },
   charmera: { name: "Charmera", color: projectColor("charmera"), blog: "aqui" },
