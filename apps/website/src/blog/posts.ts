@@ -5,6 +5,14 @@ import type { PostMeta } from "./types.ts";
 // Mais novo primeiro; no mesmo dia, vale a ordem da lista
 export const POSTS: PostMeta[] = [
   {
+    slug: "boneco-3d",
+    date: "2026-12-21",
+    project: "run",
+    title: "Todo exercício de força do run tem um boneco 3D. Nenhum tem vídeo",
+    description:
+      "O run agora planeja treinos de força sem equipamento junto com as corridas e manda para o Garmin. No lugar de vídeos, os 57 exercícios têm o mesmo boneco 3D, animado por código no Blender, que dá para ver de qualquer ângulo.",
+  },
+  {
     slug: "aws-quase-de-graca",
     date: "2026-12-15",
     project: "rfoel",

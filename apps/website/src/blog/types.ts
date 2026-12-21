@@ -2,7 +2,14 @@
 // porque a home mostra os últimos posts); o texto fica em posts/<slug>.md, lido só no build.
 import { projectColor } from "../projects.ts";
 
-export type ProjectId = "saci" | "kaitenmate" | "retrucada" | "charmera" | "dash92" | "rfoel";
+export type ProjectId =
+  | "saci"
+  | "kaitenmate"
+  | "retrucada"
+  | "run"
+  | "charmera"
+  | "dash92"
+  | "rfoel";
 
 export interface PostMeta {
   /** O endereço: /blog/<slug>/ */
@@ -25,6 +32,7 @@ export const PROJECTS: Record<ProjectId, { name: string; color: string; blog: st
     blog: "aqui",
   },
   retrucada: { name: "Retrucada", color: projectColor("retrucada"), blog: "no blog da Retrucada" },
+  run: { name: "run", color: projectColor("run"), blog: "aqui" },
   charmera: { name: "Charmera", color: projectColor("charmera"), blog: "aqui" },
   dash92: { name: "Dash92", color: projectColor("dash92"), blog: "aqui" },
   rfoel: { name: "rfoel.dev", color: "#78716c", blog: "aqui" },
