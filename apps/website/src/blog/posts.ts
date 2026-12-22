@@ -5,6 +5,14 @@ import type { PostMeta } from "./types.ts";
 // Mais novo primeiro; no mesmo dia, vale a ordem da lista
 export const POSTS: PostMeta[] = [
   {
+    slug: "goleiro-que-falha",
+    date: "2026-12-22",
+    project: "bolafc",
+    title: "Treinei um goleiro para falhar como os da Copa",
+    description:
+      "O goleiro do meu jogo de futebol nunca saía do gol e defendia quase tudo. Com dados da Copa de 2022 e uma rede neural de 10,7 mil números, ele passou a sair, a errar e a levar 33% dos chutes no gol. Na Copa, são 35%.",
+  },
+  {
     slug: "boneco-3d",
     date: "2026-12-21",
     project: "run",

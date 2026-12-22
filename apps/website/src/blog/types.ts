@@ -9,6 +9,7 @@ export type ProjectId =
   | "run"
   | "charmera"
   | "dash92"
+  | "bolafc"
   | "rfoel";
 
 export interface PostMeta {
@@ -35,6 +36,8 @@ export const PROJECTS: Record<ProjectId, { name: string; color: string; blog: st
   run: { name: "run", color: projectColor("run"), blog: "aqui" },
   charmera: { name: "Charmera", color: projectColor("charmera"), blog: "aqui" },
   dash92: { name: "Dash92", color: projectColor("dash92"), blog: "aqui" },
+  // Ainda sem painel em projects.ts: a cor é a do jogo
+  bolafc: { name: "Bola FC", color: "#1fa045", blog: "aqui" },
   rfoel: { name: "rfoel.dev", color: "#78716c", blog: "aqui" },
 };
 
