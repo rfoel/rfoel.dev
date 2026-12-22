@@ -74,4 +74,6 @@ A rede roda em JavaScript puro, sem biblioteca. Os pesos dos três níveis e do 
 
 O que mais ajudou foi separar a partida da tela. Ela roda inteira no Node, sem desenhar nada, e a mesma semente dá sempre o mesmo jogo. Sem isso não haveria como jogar 10 mil partidas num treino, nem como comparar dois goleiros nos mesmos 1.600 lances.
 
+As redes estão no Hugging Face, com licença MIT: [rfoel/bolafc](https://huggingface.co/rfoel/bolafc). São os pesos do jogo e o código para carregar em PyTorch. O simulador e os dados da Copa não vão junto.
+
 _2022 FIFA World Cup Tracking Dataset, provided by PFF._
