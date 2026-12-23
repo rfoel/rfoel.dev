@@ -27,6 +27,8 @@ jobs:
       - run: vp test
       - run: vp run -r build
         working-directory: apps/website
+      - run: vp run build
+        working-directory: apps/play
 
   # Deploy de produção depois do check. O job roda no environment "production" (só a main),
   # o único sujeito em que o DeployRole do sst.config.ts confia.

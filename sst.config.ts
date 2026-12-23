@@ -51,6 +51,28 @@ export default $config({
       domain: isProd ? "rfoel.dev" : undefined,
     });
 
+    // play.rfoel.dev: o hub dos jogos sem domínio próprio (apps/play) e o roteador que cada jogo usa.
+    // Cada jogo fica no seu repositório (remanso, kaitenmate, gatobu) e publica sozinho a sua pasta,
+    // com uma rota neste roteador; o id dele sai no parâmetro /play/router, em sa-east-1, onde os
+    // jogos moram. Jogo novo: a rota no sst.config.ts dele e um cartão no apps/play/index.html.
+    const play = new sst.aws.Router("Play", {
+      domain: isProd ? "play.rfoel.dev" : undefined,
+    });
+    new sst.aws.StaticSite("PlayHub", {
+      path: "apps/play",
+      build: { command: "vp run build", output: "dist" },
+      errorPage: "404.html",
+      router: { instance: play },
+    });
+    if (isProd) {
+      new aws.ssm.Parameter("PlayRouterId", {
+        name: "/play/router",
+        type: "String",
+        value: play.distributionID,
+        region: "sa-east-1",
+      });
+    }
+
     // O Release (.github/workflows/release.yml) faz o deploy de produção com este papel. O SST cria e
     // muda todo tipo de recurso (papéis do IAM inclusive), então ele tem AdministratorAccess; quem
     // protege é a confiança: só jobs no environment "production" do repositório.
@@ -94,6 +116,7 @@ export default $config({
 
     return {
       url: site.url,
+      play: play.url,
       // Para a variável AWS_DEPLOY_ROLE no GitHub (release.yml)
       deployRole: deployRole?.arn,
     };

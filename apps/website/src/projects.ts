@@ -58,17 +58,20 @@ export const projects: Project[] = [
     color: "#c8452f",
     name: "Kaitenmate",
     kind: "Jogo",
-    url: "https://github.com/rfoel/kaitenmate",
+    url: "https://play.rfoel.dev/kaitenmate/",
     tagline: "Xadrez numa esteira de sushi.",
     description:
-      "Cada metade do tabuleiro é uma esteira que empurra as peças para o centro, peças novas chegam por uma fila, tipo Tetris, e cada captura vira um pratinho na sua conta. Dá para jogar contra o robô, online com um amigo, ou deixar o seu agente de IA jogar pela API.",
+      "Cada metade do tabuleiro é uma esteira que empurra as peças para o centro, peças novas chegam por uma fila, tipo Tetris, e cada captura vira um pratinho na sua conta. É você contra o robô, em três níveis e três estilos, incluindo o xadrez clássico.",
     highlights: [
       "Tabuleiro 3D no navegador",
-      "Partidas online em tempo real",
-      "Motor determinístico: toda partida vira replay",
+      "Robô em três níveis, rodando no seu aparelho",
+      "Motor determinístico: a partida vira replay",
     ],
-    stack: ["Three.js", "WebSocket", "Lambda", "DynamoDB", "SES"],
-    links: [{ label: "GitHub", href: "https://github.com/rfoel/kaitenmate" }],
+    stack: ["Three.js", "TypeScript", "Web Audio", "Web Worker"],
+    links: [
+      { label: "Jogar", href: "https://play.rfoel.dev/kaitenmate/" },
+      { label: "GitHub", href: "https://github.com/rfoel/kaitenmate" },
+    ],
     image: {
       alt: "Tabuleiro 3D do Kaitenmate no começo de uma partida: a faixa do meio é a esteira vermelha, cada peça está num pratinho e há sushis e hashis em volta.",
     },
@@ -148,17 +151,20 @@ export const projects: Project[] = [
     color: "#f5c542",
     name: "Gatobu",
     kind: "Jogo",
-    url: "https://github.com/rfoel/gatobu",
+    url: "https://play.rfoel.dev/gatobu/",
     tagline: "Um gato caramelo voando de urubu pelo bairro.",
     description:
-      "Corrida sem fim pela rua de um bairro brasileiro: troca de faixa, sobe por cima da kombi, dá um rasante por baixo do varal e pega os peixinhos. Tem desafio do dia com o mesmo percurso para todo mundo, missões, lojinha de enfeites e ranking, e abre no celular sem instalar nada.",
+      "Corrida sem fim pela rua de um bairro brasileiro: troca de faixa, sobe por cima da kombi, dá um rasante por baixo do varal e pega os peixinhos. Tem desafio do dia com o mesmo percurso para todo mundo, missões e lojinha de enfeites, e abre no celular sem instalar nada.",
     highlights: [
-      "Ranking conferido: o servidor refaz cada corrida",
       "Desafio do dia, missões e lojinha",
-      "Fases bairro e praia, com noite e chuva",
+      "Quatro fases, com noite e chuva",
+      "Abre sem internet depois da primeira vez",
     ],
-    stack: ["Three.js", "Web Audio", "Lambda", "DynamoDB", "SES"],
-    links: [{ label: "GitHub", href: "https://github.com/rfoel/gatobu" }],
+    stack: ["Three.js", "TypeScript", "Web Audio", "Service Worker"],
+    links: [
+      { label: "Jogar", href: "https://play.rfoel.dev/gatobu/" },
+      { label: "GitHub", href: "https://github.com/rfoel/gatobu" },
+    ],
     image: {
       alt: "Corrida no Gatobu: o gato caramelo de óculos de aviador voa montado num urubu pela rua de um bairro, entre sobrados coloridos, postes com fiação, ipês e uma kombi vindo pela pista.",
     },
