@@ -61,7 +61,8 @@ export default $config({
     new sst.aws.StaticSite("PlayHub", {
       path: "apps/play",
       build: { command: "vp run build", output: "dist" },
-      errorPage: "404.html",
+      // indexPage, e não errorPage, pelo mesmo motivo do Website: no roteador a errorPage não funciona
+      indexPage: "404.html",
       router: { instance: play },
     });
     if (isProd) {
