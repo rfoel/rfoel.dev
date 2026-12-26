@@ -52,7 +52,7 @@ export default $config({
     });
 
     // play.rfoel.dev: o hub dos jogos sem domínio próprio (apps/play) e o roteador que cada jogo usa.
-    // Cada jogo fica no seu repositório (remanso, kaitenmate, gatobu) e publica sozinho a sua pasta,
+    // Cada jogo fica no seu repositório (remanso, kaitenmate, gatobu, arado) e publica sozinho a sua pasta,
     // com uma rota neste roteador; o id dele sai no parâmetro /play/router, em sa-east-1, onde os
     // jogos moram. Jogo novo: a rota no sst.config.ts dele e um cartão no apps/play/index.html.
     const play = new sst.aws.Router("Play", {
